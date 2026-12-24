@@ -1,0 +1,17 @@
+{
+ "source": "SRI Lab, ETH Zurich (2026-12-18, updated 2026-12-22)",
+ "charts": {
+  "funnel.svg": "17d806c90ce418f0",
+  "funnel_dark.svg": "bf04a7e0ae011c2c",
+  "per_check.svg": "a4e5fb3387b61d4f",
+  "per_check_dark.svg": "f30cbcfada3c83d6",
+  "trend.svg": "465264e87a476898",
+  "trend_dark.svg": "9cd7ef05fd70ad51",
+  "types_status.svg": "8b17f27c459ddf91",
+  "types_status_dark.svg": "320f3067b00501e5",
+  "seeds.svg": "c91debcd8f29e8e0",
+  "seeds_dark.svg": "44510ce2f0b14e77",
+  "ladder.svg": "ff7e6d8a879139b8",
+  "ladder_dark.svg": "b62f1e0fc9cafb2f"
+ }
+}

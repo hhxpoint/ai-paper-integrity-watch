@@ -1,3 +1,6 @@
-# Monitor script deps — stdlib only by design (urllib/json/pathlib).
-# Empty file kept so `pip install -r scripts/requirements.txt` succeeds and
-# future optional deps have a home.
+# Optional deps for the scripts in this folder.
+#   monitor_discussions.py  — stdlib only (urllib/json/pathlib); no install needed.
+#   make_charts.py          — stdlib only (writes SVG); no install needed.
+#   rng_scan.py             — needs the two lines below.
+pymupdf>=1.24
+numpy>=1.20

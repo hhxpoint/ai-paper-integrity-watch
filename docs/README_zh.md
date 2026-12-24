@@ -21,17 +21,41 @@
 
 **本仓库建立在一条纪律之上：一个发现只有当任何陌生人拿着同一份 PDF 能重复你的检查时，才算成立。**
 
+### 用图表看 ICLR 2027 审计
+
+以下全部数字转录自 SRI Lab 原文（2026-12-22 更新）。图表由 [`scripts/make_charts.py`](../scripts/make_charts.py) 从单一数据块生成，若派生数字与原文标题数字不一致则拒绝渲染。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/funnel_dark.svg">
+  <img src="assets/charts/funnel.svg" alt="审计漏斗：42,705 篇投稿 → 263 篇被标记 → 57 项人工复核 → 51 案例逐一列出" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/trend_dark.svg">
+  <img src="assets/charts/trend.svg" alt="每千篇 ICLR 投稿中确认的随机数假图数量：2025 年前约 1–2 篇，2026–2027 年约 7–9 篇" width="880">
+</picture>
+
+<sub>2021–2025 年原文只给出一个区间、未公布逐年数值，图中按单一区间绘制，不编造逐年值。</sub>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/per_check_dark.svg">
+  <img src="assets/charts/per_check.svg" alt="各自动检查项命中的投稿数：文本重叠 4,862；图像哈希 1,869；基线差异 1,586；表格行匹配 1,491；曲线匹配 1,040；随机数曲线 529；表内算术 175" width="880">
+</picture>
+
 ---
 
 ## 仓库内容
 
 | 路径 | 说明 |
 |---|---|
-| [`docs/integrity-checklist.md`](integrity-checklist.md) | **核心资产。** 十模块诚信核查 SOP（M1–M10），统一证据分级（E1 硬异常 / E2 强信号 / E3 风险点）、复现失败分级（R1–R5）、良性解释门、标准作者问询句式。可用作人工 SOP、LLM 审稿 Prompt、社区爆料模板。 |
-| [`cases/`](../cases/) | 案例追踪：AI 顶会论文公开异常时间线总表 + 每案深挖文件。 |
-| [`cases/2026-12-iclr2027.md`](../cases/2026-12-iclr2027.md) | 深挖：ICLR 2027 审计事件——经核实的数字、检测方法（二阶差分去趋势 + 随机数流匹配）、以及事件的长远意义。 |
+| [`integrity-checklist.md`](integrity-checklist.md) | **核心资产。** 十模块诚信核查 SOP（M1–M10），统一证据分级（E1 硬异常 / E2 强信号 / E3 风险点）、复现失败分级（R1–R5）、良性解释门、标准作者问询句式。可用作人工 SOP、LLM 审稿 Prompt、社区爆料模板。 |
+| [`../cases/cases.md`](../cases/cases.md) | 案例总表：ICLR 2027 全部 51 个逐一列出案例（OpenReview ID、状态、生成器/种子、点数、错误种子比、来源）+ 其他会议审计 + 期刊批量扫描。 |
+| [`../cases/2026-12-iclr2027.md`](../cases/2026-12-iclr2027.md) | 深挖：ICLR 2027 审计事件——经核实的数字、检测方法（二阶差分去趋势 + 随机数流匹配）、以及事件的长远意义。 |
+| [`../cases/verifications/`](../cases/verifications/) | **第一方验证记录**：我们亲手对某篇 PDF 跑过的检测，含文件哈希、命令、输出、未达成的目标与未排除的良性解释。 |
 | [`tools.md`](tools.md) | 20+ 开源检测工具的注释式目录，分六类：随机数指纹检测、一站式体检、统计法医（GRIM/statcheck）、AI 文本检测、幻觉引用核查、图像取证。 |
+| [`../scripts/rng_scan.py`](../scripts/rng_scan.py) | 单篇 PDF 矢量曲线随机数指纹扫描（PyMuPDF + NumPy）：提取路径顶点、二阶差分去趋势、与种子化 NumPy 流做滑动 Pearson 匹配、错误种子对照、连续块结构检测。 |
 | [`../scripts/monitor_discussions.py`](../scripts/monitor_discussions.py) | 只读监控脚本：从 PubPeer、r/MachineLearning、Hacker News、GitHub 等来源拉取新的讨论信号，生成日期摘要到 `log/`。 |
+| [`../scripts/make_charts.py`](../scripts/make_charts.py) | 从单一引用数据块生成本页全部图表（明/暗两套 SVG）；`--check` 断言派生数字与标题数字一致。 |
 | [`monitoring.md`](monitoring.md) | 每日监控的工作方式、运行方法与摘要结构。 |
 
 ---
@@ -49,19 +73,38 @@
 **我们发布什么**：带复现步骤、且已排除良性解释的 E1/E2 发现。
 **我们不做什么**：叫任何人"造假者"、揣测动机、收录无出处的指控。
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/ladder_dark.svg">
+  <img src="assets/charts/ladder.svg" alt="证据分级 E1–E3 与复现分级 R1–R5" width="880">
+</picture>
+
 ---
 
 ## 案例追踪
 
-实时总表：[`cases/cases.md`](../cases/cases.md)。快照（2026-12-24）：
+实时总表：[`cases/cases.md`](../cases/cases.md) —— 51 个逐一列出的 ICLR 2027 案例（含 OpenReview ID、种子/点数、状态、来源）+ 其他会议审计。快照（2026-12-24）：
 
-| 论文 / ID | 会议 | 状态 | 异常类型 | 来源 |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/types_status_dark.svg">
+  <img src="assets/charts/types_status.svg" alt="环形图：35 随机数、9 重复投稿、4 操纵分数、3 复制曲线；状态条：12 录用、15 拒稿、15 撤回、9 桌拒" width="880">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/charts/seeds_dark.svg">
+  <img src="assets/charts/seeds.svg" alt="35 个随机数案例中的种子与生成器分布：seed 42 最多，其后是 7、1、0、2027……" width="880">
+</picture>
+
+<sub>种子按"流"计数而非按论文；42 和 7 作为示例代码默认值流行，本身不构成任何证据。</sub>
+
+### 头部案例
+
+| 论文 / ID | 会议 | 状态 | 发现 | 来源 |
 |---|---|---|---|---|
-| Agent-Reflex (#16789) | ICLR 2027 | 已录用 → 作者公开道歉；调查中 | 图 4(b)：24 条曲线 / 2,424 个点可由 `default_rng(7)` 重建；"均值线"系硬编码，并非细线的均值 | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
-| BRIDGE (#37930) | ICLR 2027 | 已录用 → 已撤回 | 240 个绘制点的残差与固定种子随机数块吻合至 ~3e-5 | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
-| GEAR | ICLR 2027 | 已录用 → 已报道 | 训练曲线 = TD-MPC2（ICLR 2024）曲线 × 0.931；演示视频由 TD-MPC2 官网视频逐帧缩放；仓库缺少两个声称基准的训练代码 | [ETH SRI Lab / Niels Mündler](https://x.com) |
-| HiKGR | ICLR 2027 | 已录用 → 已报道 | 对比表 108 个 baseline 数据中 13 处较原发表值被压低 | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
-| Task-State Agents (#15879) | ICLR 2027 | 已录用 → 已撤回 | 作者声明"AI 静默将实验结果替换成了随机数据" | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
+| Agent-Reflex (#16789) | ICLR 2027 | 已录用 → 一作 2026-12-21 公开致歉、上传更正包、撤回图 4(b) 对比声明；arXiv 已撤回（12-21）；组委会决定待定 | 图 4(b)：24 条曲线 / 2,424 个点可由 `default_rng(7)` 重建；"均值线"系硬编码。更正包显示 ORPO 训练奖励在四个已发布方法中**最低**（69% vs 71%）。[我们的验证](../cases/verifications/agent-reflex-16789.md) | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) · [作者声明](https://github.com/RUC-NLPIR/Agent-Reflex/issues/9) |
+| BRIDGE (#37930) | ICLR 2027 | 已录用 → 已撤回 | 240 个绘制点与固定种子随机数块吻合至 ~3e-5；作者："AI 生成的占位数据未替换" | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
+| GEAR (#24067) | ICLR 2027 | 已录用 → 已撤回；一作公布真实结果 | 训练曲线 = TD-MPC2（ICLR 2024）曲线 × 0.931；baseline 复制重缩放（TD-MPC × 0.915、DreamerV3 × 0.90）；演示视频系 TD-MPC2 官网视频缩放；未引用 TD-MPC2 | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
+| HiKGR (#31498) | ICLR 2027 | 已录用 → 已报道 | 108 个 baseline 单元格中 25 处与原发表值不同，其中 12 处把平手/落后翻转为 HiKGR 领先；另三个 baseline 的 107/108 格与原发表值完全一致 | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
+| Task-State Agents (#15879) | ICLR 2027 | 已录用 → 已撤回 | 图 2 四条曲线由 `randn` 种子 1–4 逐点复现（164/164 点吻合至 6e-6）；作者："AI 静默将实验结果替换成了随机数据" | [ETH SRI Lab](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) |
 | ~500 篇 | Nature、Nat. Commun.、PLOS ONE 等 | 已标记，核查中 | 表格/矢量图数据与随机数流吻合（NumPy seed 42 等） | [Blacklight](https://blacklight.science)、[rngdetect](https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector) |
 
 状态词汇表：`Reported`（已公开标记）→ `Responded`（作者已回应）→ `Withdrawn` / `Fixed` / `Investigating` / `Adjudicated`（组委会/机构裁决——只引用，不自判）。
@@ -73,9 +116,16 @@
 **想立刻检查一篇论文**（无需配置，约 30 分钟）：
 
 ```bash
-# 1. 对 PDF 的矢量图与表格做随机数指纹扫描
-pip install pdfplumber numpy
-python scripts/rng_scan.py paper.pdf          # 路线图脚本；成熟替代见下方 rngdetect
+# 1. 对 PDF 的矢量曲线做随机数指纹扫描（PyMuPDF + NumPy）
+pip install pymupdf numpy
+python scripts/rng_scan.py paper.pdf --pages 9 --min-pts 50
+#   -> 每条曲线的最优（生成器, 种子, 偏移, |r|）+ 错误种子对照；
+#      多条曲线为同一种子流的连续块时额外输出"结构佐证"。
+#   已在 Agent-Reflex PDF（18/18 细线 -> default_rng(7)）和
+#   合成种子化 PDF（含非种子阴性对照页）上验证：
+#   cases/verifications/agent-reflex-16789.md
+#   表格 / 位图 / 附件请用成熟的 rngdetect：
+#   https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector
 
 # 2. 一站式百分制审计：统计复算、查引、AI 腔、隐藏文字注入
 npx skills add MoyLab/scislop-scan            # 或: git clone https://github.com/MoyLab/scislop-scan
