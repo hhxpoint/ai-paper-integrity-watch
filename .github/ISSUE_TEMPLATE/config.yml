@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: PubPeer (first channel for new findings)
+    url: https://pubpeer.com
+    about: New discoveries are best posted there first (anonymous, community-protected). This repo indexes public content and does not originate accusations.
+  - name: Retraction Watch
+    url: https://retractionwatch.com
+    about: For retraction news and the retraction database.
