@@ -21,7 +21,7 @@ All rows in sections 1–5 come from one primary source unless a second link is 
 | Removed as minor / possibly accidental | 6 | |
 | **Listed individually** | **51** | 35 random numbers · 9 duplicated · 4 manipulated scores · 3 copied curves |
 | **Headline "significant irregularities"** | **65** (12 accepted) | headline count includes cases beyond the 51 listed |
-| Withdrawn after publication (by 2026-12-22) | 6 | per SRI |
+| Withdrawn after publication (by 2026-12-24) | 7 | per SRI blog update ("As of December 24, 2026, 7 submissions have been withdrawn after our reporting"); up from 6 on 2026-12-22. The page does not name the 7th case individually — [SRI] |
 
 Per-check flag counts: text overlap 4,862 · image hashes 1,869 · baseline differences 1,586 · table-row matches 1,491 · curve matches 1,040 · random-number curves 529 · table arithmetic 175.
 
@@ -169,5 +169,6 @@ These are venue-level or tool-level results rather than individually listed pape
 
 ## Change log of this tracker
 
+- **2026-12-25**: SRI blog updated its headline withdrawal count to **7** ("As of December 24, 2026, 7 submissions have been withdrawn after our reporting"), up from 6 (as of 2026-12-22); the page does not name which case became the 7th, so no per-row status was changed (aggregate row §0 updated only). No committee adjudications recorded on the page as of this date. New tool added to `docs/tools.md`: **ai-gengtongxue** (MIT, Python, created 2026-12-22, 46 stars) — an agent-skill implementing ETH-style table recomputation + curve-seed recovery + cross-paper/cross-code checks; its README reports reproduction of Agent-Reflex Fig. 4(b) coordinates (20/24 curves with default parameters, 24/24 with `--onset 20:25`) and a 64-submission regression pass over publicly archived ICLR 2027 versions (27/34 random-number groups giving partial-match signals on known target pages; detection/false-positive rates stated as not yet characterized on independent samples).
 - **2026-12-24 (evening)**: Rebuilt from aggregate rows to per-case rows. All 51 individually listed ICLR 2027 cases from the SRI post are now separate rows with OpenReview link, venue status, generator/seed, point counts and wrong-seed ratios transcribed from the source; status roll-up (12 accepted / 15 rejected / 15 withdrawn / 9 desk-rejected) cross-checked against the headline "12 accepted". Agent-Reflex row updated with the 2026-12-21 apology, correction bundle and retraction of Fig. 4(b) comparative claims. HiKGR finding corrected (25 differing cells, 12 rank flips — earlier version said 13). Added §5 (other venues) and the ToolSpace / arXiv double-withdrawal follow-up. Charts on the README are generated from these numbers by `scripts/make_charts.py`.
 - 2026-12-24: Initial seeding from ETH SRI Lab audit + Blacklight/rngdetect reports.

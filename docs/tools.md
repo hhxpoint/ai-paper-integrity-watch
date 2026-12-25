@@ -1,6 +1,6 @@
 # Detection Tools Catalog
 
-> Annotated, opinionated catalog of open-source tools for paper-integrity checking. Organized by what you're trying to catch. **All flags are signals for human review, never verdicts.** Last full pass: 2026-12-24.
+> Annotated, opinionated catalog of open-source tools for paper-integrity checking. Organized by what you're trying to catch. **All flags are signals for human review, never verdicts.** Last full pass: 2026-12-24. Incremental update 2026-12-25 (§1: added ai-gengtongxue).
 
 Legend: ⭐ = our pick for that category. 🇨🇳 = good Chinese support. Local = runs fully offline.
 
@@ -13,6 +13,7 @@ Catches: figures/tables whose "experimental" data is actually a seeded random st
 | Tool | What it does | Notes |
 |---|---|---|
 | ⭐ [rngdetect](https://github.com/The-Metascience-Observatory/metascience-observatory-rng-detector) (Dan Elton) | Scans tables, supplementary files, and PDF vector figures against NumPy/Python RNG streams. Validated at scale: 8M Europe PMC OA papers → 419 strong-evidence papers. Open by design so new RNGs/seeds/formats can be added. | The mature reference implementation. |
+| [ai-gengtongxue](https://github.com/DEAlden/ai-gengtongxue) 🇨🇳 | Agent skill (Codex/Antigravity) + Python CLI inspired by the ETH SRI Lab methodology: table recomputation (means/ranks/fixed-offset column alignment), curve-seed recovery (fit template on early segment, compare tail against candidate RNGs), cross-paper table/figure/text overlap, and static (never-executed) code-vs-paper consistency checks. Emits offline HTML/MD/JSON report separating "recomputed / unverified leads / not obtained". README reports it reconstructs Agent-Reflex Fig. 4(b) from PDF coordinates (20/24 curves by default; 24/24 with `--onset 20:25`) and, on 64 publicly archived ICLR 2027 submissions, gives partial-match signals on 27/34 known random-number groups — detection/FP rates on independent samples not yet characterized. MIT. Python 3.12+, runs local/CLI-offline by default. | Created 2026-12-22 (46 ⭐ at last check 2026-12-25); active but young — README itself flags limits (scanned pages, complex formulas, curves may be missed). Read its README only; not yet run by us. |
 | [Blacklight](https://blacklight.science) | Project that scanned 1M+ papers, flagged ~500 (Nature ×20, Nat. Commun. ×168). Site publishes findings + methodology. | Reports/tooling emphasis; check site for code availability. |
 | ETH SRI Lab ICLR checker | The audit's own detector (curve extraction + second-difference detrending + stream matching). | **Not open-sourced as of 2026-12-24**; methodology fully documented in the [blog post](https://www.sri.inf.ethz.ch/blog/iclr2027-irregularities) — see our [deep dive](../cases/2026-12-iclr2027.md#5-detection-recipe-reproducible-per-eth-methodology) for the recipe. |
 
