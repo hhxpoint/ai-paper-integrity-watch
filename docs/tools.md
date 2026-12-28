@@ -1,6 +1,6 @@
 # Detection Tools Catalog
 
-> Annotated, opinionated catalog of open-source tools for paper-integrity checking. Organized by what you're trying to catch. **All flags are signals for human review, never verdicts.** Last full pass: 2026-12-24. Incremental update 2026-12-25 (§1: added ai-gengtongxue). Incremental update 2026-12-26 (§2: added Anti-Autoresearch; §4: added absent-author; §5: fixed AEGIS repo link). Incremental update 2026-12-27 (§5: added paper-preflight).
+> Annotated, opinionated catalog of open-source tools for paper-integrity checking. Organized by what you're trying to catch. **All flags are signals for human review, never verdicts.** Last full pass: 2026-12-24. Incremental update 2026-12-25 (§1: added ai-gengtongxue). Incremental update 2026-12-26 (§2: added Anti-Autoresearch; §4: added absent-author; §5: fixed AEGIS repo link). Incremental update 2026-12-27 (§5: added paper-preflight). 2026-12-28 sweep: GitHub integrity/fabrication/rng-detect queries for repos created in the last 7 days returned no catalog-worthy tool — `KainingYing/research-integrity-audit` (Codex skill prompt, no license, no executable tooling) reviewed and rejected for now, see `log/2026-12-28.md`.
 
 Legend: ⭐ = our pick for that category. 🇨🇳 = good Chinese support. Local = runs fully offline.
 
